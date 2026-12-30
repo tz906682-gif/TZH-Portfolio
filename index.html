@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Portfolio</title>
+</head>
+<body>
+  <header>
+    <h1>Your Name</h1>
+    <p>I build websites with HTML, CSS, JavaScript and Firebase.</p>
+    <a href="#contact">Send me a message</a>
+  </header>
+  <main>
+    <section>
+      <h2>Projects</h2>
+      <div id="projects">Loading projects…</div>
+    </section>
+    <section id="contact">
+      <h2>Contact</h2>
+      <form id="contact-form">
+        <label>Name <input name="name" required maxlength="100"></label>
+        <label>Email <input name="email" type="email" required maxlength="200"></label>
+        <label>Message <textarea name="message" rows="5" required maxlength="2000"></textarea></label>
+        <button>Send message</button>
+        <p id="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
