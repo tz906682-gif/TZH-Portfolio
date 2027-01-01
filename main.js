@@ -1,6 +1,5 @@
-import { collection, getDocs, addDoc, serverTimestamp } from "firebase/firestore";
+import { collection, getDocs, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 import { db } from "./firebase.js";
-import "./style.css";
 
 const list = document.querySelector("#projects");
 
@@ -13,12 +12,15 @@ async function loadProjects() {
       const item = document.createElement("article");
       const h3 = document.createElement("h3");
       const p = document.createElement("p");
-      const a = document.createElement("a");
       h3.textContent = title;
       p.textContent = description;
-      a.textContent = "View project";
-      a.href = link;
-      item.append(h3, p, a);
+      item.append(h3, p);
+      if (link) {
+        const a = document.createElement("a");
+        a.textContent = "View project";
+        a.href = link;
+        item.append(a);
+      }
       list.append(item);
     });
   } catch (error) {
