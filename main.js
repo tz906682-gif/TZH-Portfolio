@@ -8,7 +8,7 @@ async function loadProjects() {
     const snapshot = await getDocs(collection(db, "projects"));
     list.textContent = snapshot.empty ? "No projects yet." : "";
     snapshot.forEach((doc) => {
-      const { title, description, link } = doc.data();
+      const { title, description, link, image } = doc.data();
       const item = document.createElement("article");
       const h3 = document.createElement("h3");
       const p = document.createElement("p");
