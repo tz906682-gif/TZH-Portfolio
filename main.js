@@ -15,6 +15,12 @@ async function loadProjects() {
       h3.textContent = title;
       p.textContent = description;
       item.append(h3, p);
+      if (image) {
+  const img = document.createElement("img");
+  img.src = image;
+  img.alt = title;
+  item.prepend(img);
+      }
       if (link) {
         const a = document.createElement("a");
         a.textContent = "View project";
